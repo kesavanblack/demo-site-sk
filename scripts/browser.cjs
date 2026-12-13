@@ -95,6 +95,13 @@ async function test() {
       assert.equal(await page.locator('.projects>a').count(), 1)
       await page.locator('.industry button').nth(1).click()
       assert.equal(await page.locator('.industry h3').innerText(), 'Healthcare')
+      const logos = page.locator('.techMark')
+      assert.equal(await logos.count(), 10)
+      await logos.evaluateAll(elements => Promise.all(elements.map(el => {
+        const image = new Image()
+        image.src = getComputedStyle(el).backgroundImage.slice(5, -2)
+        return image.decode()
+      })))
       await page.locator('.tech button').first().click()
       await page.waitForSelector('.tech p')
       await page.goto(url + 'careers/')

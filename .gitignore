@@ -5,3 +5,5 @@ private/
 *.sqlite*
 *.zip
 *.log
+
+/public/brands/

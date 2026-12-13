@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 
 import { Compass, Route, PanelsTopLeft, CodeXml, ListChecks, Rocket } from 'lucide-react'
-import { Atom, Server, Terminal, Coffee, Smartphone, Cloud, Database, Table2, Leaf } from 'lucide-react'
 import { stages } from './data'
 
 // Animate one level of each composition. Do not fade a parent and its children together.
@@ -135,36 +134,36 @@ export function Process() {
 export function Technology() {
   const [active, set] = useState(null)
   const items = [
-    ['React', Atom, 'Interactive web interfaces'],
-    ['Node.js', Server, 'APIs and event-driven services'],
-    ['Python', Terminal, 'Automation, analytics and machine learning'],
-    ['Java', Coffee, 'Enterprise applications'],
-    ['Flutter', Smartphone, 'Android and iOS apps'],
-    ['AWS', Cloud, 'Hosting and cloud infrastructure'],
-    ['MySQL', Database, 'Transactional data'],
-    ['PostgreSQL', Table2, 'Complex queries and reporting'],
-    ['MongoDB', Leaf, 'Document-based applications'],
-    ['Power BI', null, 'Reporting and dashboards'],
+    ['React', 'Interactive web interfaces'],
+    ['Node.js', 'APIs and event-driven services'],
+    ['Python', 'Automation, analytics and machine learning'],
+    ['Java', 'Enterprise applications'],
+    ['Flutter', 'Android and iOS apps'],
+    ['AWS', 'Hosting and cloud infrastructure'],
+    ['MySQL', 'Transactional data'],
+    ['PostgreSQL', 'Complex queries and reporting'],
+    ['MongoDB', 'Document-based applications'],
+    ['Power BI', 'Reporting and dashboards'],
   ]
   return (
     <div className="tech wrap">
       <h2>Powered by Modern Technologies</h2>
       <div>
-        {items.map(([name, Icon], i) => (
+        {items.map(([name], i) => (
           <button
             key={name}
             style={{ '--index': i }}
             aria-pressed={active === i}
             onClick={() => set(i === active ? null : i)}
           >
-            {Icon ? <Icon aria-hidden="true" size={25} /> : <i className="power" />}
+            <i className="techMark" data-brand={name} aria-hidden="true" />
             {name}
           </button>
         ))}
       </div>
       {active !== null && (
         <p aria-live="polite">
-          {items[active][0]} · {items[active][2]}
+          {items[active][0]} &mdash; {items[active][1]}
         </p>
       )}
     </div>

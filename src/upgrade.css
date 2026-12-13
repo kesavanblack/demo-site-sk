@@ -12,31 +12,10 @@ main {
     animation: appear 0.35s;
   }
 }
-.tech button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 0;
-  font-size: 15px;
-  font-weight: 650;
-  min-height: 44px;
-}
 .tech button[aria-pressed='true'],
 .save,
 .agree a {
   color: #a84900;
-}
-.tech p {
-  text-align: center;
-  margin: 18px auto 0;
-  font-size: 15px;
-}
-.power {
-  display: block;
-  background: linear-gradient(90deg, #efbe2c 32%, #d6a009 32% 65%, #ad7900 65%);
-  width: 26px;
-  height: 28px;
-  clip-path: polygon(0 100%, 0 56%, 32% 56%, 32% 28%, 65% 28%, 65% 0, 100% 0, 100% 100%);
 }
 .flow {
   position: relative;
@@ -536,9 +515,6 @@ form [role='status'] {
   .workbench p {
     font-size: 15px;
   }
-  .tech button {
-    justify-content: center;
-  }
   .sampleBody b {
     font-size: 22px;
   }
@@ -563,9 +539,6 @@ form [role='status'] {
   }
   .studioArt {
     padding-left: 12px;
-  }
-  .tech button {
-    justify-content: start;
   }
   .flow {
     display: grid;
@@ -630,15 +603,8 @@ form [role='status'] {
   .stagePanel {
     margin-top: 14px;
   }
-  .tech button {
-    font-size: 14px;
-  }
-  .tech button img {
-    width: 25px;
-    height: 25px;
-  }
   .studio h1 {
-    font-size: clamp(34px, 9.5vw, 47px);
+    font-size: clamp(1.9rem, 8.5vw, 2.5rem);
   }
   .servicePage .workbench {
     padding: 18px;
@@ -669,7 +635,7 @@ form [role='status'] {
     padding-block: 38px;
   }
   .jobsHero h1 {
-    font-size: 37px;
+    font-size: clamp(1.9rem, 8.5vw, 2.5rem);
   }
   .chips li {
     font-size: 12px;
@@ -688,7 +654,83 @@ form [role='status'] {
   .sampleSite {
     min-width: 0;
   }
+}
+
+.tech {
+  padding-block: clamp(1.5rem, 2.5vw, 2.25rem);
+  border-block: 1px solid var(--line);
+}
+.tech h2 {
+  max-width: none;
+  margin-bottom: clamp(1rem, 1.65vw, 1.5rem);
+  text-align: center;
+  font-size: clamp(1rem, .88rem + .42vw, 1.25rem);
+  letter-spacing: -.02em;
+  line-height: 1.35;
+}
+.tech > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.tech button {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.875rem;
+  font-size: clamp(.875rem, .78rem + .2vw, 1rem);
+  font-weight: 650;
+  letter-spacing: -.012em;
+  line-height: 1.35;
+}
+.techMark {
+  flex: none;
+  width: 2.1em;
+  height: 2.1em;
+  background: center / contain no-repeat;
+}
+.techMark[data-brand='React'] { background-image: url('/brands/react.svg'); }
+.techMark[data-brand='Node.js'] { background-image: url('/brands/nodejs.svg'); }
+.techMark[data-brand='Python'] { background-image: url('/brands/python.svg'); }
+.techMark[data-brand='Java'] { background-image: url('/brands/java.svg'); }
+.techMark[data-brand='Flutter'] { background-image: url('/brands/flutter.svg'); }
+.techMark[data-brand='AWS'] { background-image: url('/brands/aws.svg'); }
+.techMark[data-brand='MySQL'] { background-image: url('/brands/mysql.svg'); }
+.techMark[data-brand='PostgreSQL'] { background-image: url('/brands/postgresql.svg'); }
+.techMark[data-brand='MongoDB'] { background-image: url('/brands/mongodb.svg'); }
+.techMark[data-brand='Power BI'] { background-image: url('/brands/powerbi.svg'); }
+.tech p {
+  text-align: center;
+  margin: 1rem auto 0;
+  font-size: clamp(.9rem, .8rem + .3vw, 1rem);
+}
+@media (max-width: 82rem) {
   .tech > div {
-    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
+  .tech button {
+    justify-content: center;
+  }
+}
+@media (min-width: 38rem) and (max-width: 49rem) {
+  .tech button {
+    flex-direction: column;
+    padding-block: .375rem;
+  }
+}
+@media (max-width: 37.999rem) {
+  .tech > div {
+    max-width: 25rem;
+    margin-inline: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .375rem 1rem;
+  }
+  .tech button {
+    justify-content: start;
+    padding-inline-start: clamp(0px, 10vw - 2rem, 1.25rem);
+    font-size: clamp(.875rem, .7rem + .8vw, 1rem);
+  }
+  .techMark { width: 1.85em; height: 1.85em; }
 }

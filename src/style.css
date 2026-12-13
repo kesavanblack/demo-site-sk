@@ -210,12 +210,12 @@ h1 {
   font-size: clamp(44px, 4.45vw, 67px);
 }
 h2 {
-  font-size: clamp(32px, 3.25vw, 48px);
+  font-size: clamp(1.65rem, 1.2rem + 1.95vw, 3rem);
   max-width: 790px;
   margin-bottom: 22px;
 }
 h3 {
-  font-size: clamp(22px, 1.8vw, 29px);
+  font-size: clamp(1.25rem, 1.08rem + .72vw, 1.8125rem);
   letter-spacing: -0.03em;
 }
 small {
@@ -279,37 +279,6 @@ em {
   height: 100%;
   object-fit: cover;
   display: block;
-}
-.tech {
-  padding: 30px 0 38px;
-  border-block: 1px solid var(--line);
-}
-.tech h2 {
-  text-align: center;
-  font-size: 16px;
-  letter-spacing: 0;
-  max-width: none;
-  font-weight: 700;
-}
-.tech > div,
-.tech span {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 9px;
-}
-.tech > div {
-  flex-wrap: wrap;
-  gap: 20px;
-}
-.tech span {
-  font-size: 15px;
-  font-weight: 650;
-}
-.tech img,
-.tech svg {
-  width: 31px;
-  height: 31px;
 }
 .visual {
   border-radius: 22px;
@@ -773,13 +742,6 @@ summary {
   .bento a:nth-child(n) {
     grid-column: span 6;
   }
-  .tech > div {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-  }
-  .tech span {
-    justify-content: center;
-  }
   .projects {
     grid-template-columns: 1fr 1fr;
   }
@@ -811,16 +773,10 @@ summary {
   }
   .hero h1 {
     max-width: 650px;
-    font-size: clamp(36px, 7.5vw, 58px);
+    font-size: clamp(2rem, 1.35rem + 3.9vw, 3.35rem);
   }
   .hero p {
     max-width: 650px;
-  }
-  .tech > div {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .tech span {
-    justify-content: start;
   }
   .industry article {
     order: -1;
@@ -907,11 +863,8 @@ summary {
   .visual {
     aspect-ratio: 1.14;
   }
-  .hero h1 {
-    font-size: clamp(33px, 8.9vw, 48px);
-  }
   small {
-    font-size: 10px;
+    font-size: 11px;
   }
   p {
     font-size: 16px;
@@ -927,17 +880,6 @@ summary {
   }
   .actions svg {
     display: none;
-  }
-  .tech > div {
-    grid-template-columns: 1fr 1fr;
-    padding: 0 5%;
-  }
-  .tech span {
-    font-size: 14px;
-  }
-  .tech img {
-    width: 26px;
-    height: 26px;
   }
   .projects,
   .foot,
@@ -985,7 +927,7 @@ summary {
     width: 88%;
   }
   .detail h1 {
-    font-size: 36px;
+    font-size: clamp(1.9rem, 8vw, 2.5rem);
   }
   .columns {
     gap: 0;
@@ -1025,9 +967,6 @@ summary {
   }
 }
 @media (max-width: 390px) {
-  .tech > div {
-    padding: 0;
-  }
   .bar .btn svg {
     display: none;
   }
