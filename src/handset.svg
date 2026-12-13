@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="404" height="822" viewBox="0 0 404 822" font-family="Inter,Arial,sans-serif">
+<title>Mobile business dashboard concept</title>
+<defs>
+  <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="#45484e"/><stop offset=".025" stop-color="#d9dce0"/><stop offset=".06" stop-color="#44494f"/><stop offset=".14" stop-color="#9699a0"/>
+   <stop offset=".27" stop-color="#30343b"/><stop offset=".56" stop-color="#727983"/><stop offset=".92" stop-color="#353941"/><stop offset=".965" stop-color="#e3e4e6"/><stop offset="1" stop-color="#363a41"/>
+  </linearGradient>
+  <linearGradient id="bevel" x2=".85" y2=".5">
+   <stop stop-color="#181a1d"/><stop offset=".17" stop-color="#eff0f2"/><stop offset=".4" stop-color="#555962"/><stop offset=".72" stop-color="#8c9299"/><stop offset="1" stop-color="#24272b"/>
+  </linearGradient>
+  <linearGradient id="cover" x2=".3" y2="1"><stop stop-color="#273e5c"/><stop offset="1" stop-color="#101f35"/></linearGradient>
+  <linearGradient id="area" x2="0" y2="1"><stop stop-color="#f87923" stop-opacity=".45"/><stop offset="1" stop-color="#ff6b00" stop-opacity="0"/></linearGradient>
+  <linearGradient id="glass" x2=".95" y2=".32"><stop stop-color="white" stop-opacity=".16"/><stop offset=".47" stop-color="white" stop-opacity="0"/></linearGradient>
+  <radialGradient id="lens"><stop stop-color="#263e6b"/><stop offset=".45" stop-color="#0c1526"/><stop offset=".78" stop-color="#181e2a"/><stop offset="1" stop-color="#090c10"/></radialGradient>
+  <clipPath id="panel"><rect x="19" y="15" width="362" height="790" rx="50"/></clipPath>
+  <path id="curve" d="M38 358 C56 356 58 326 80 330 S101 351 122 329 S147 284 166 302 S193 330 211 300 S236 263 256 275 S277 297 298 269 L328 235 Q342 217 362 226"/>
+</defs>
+<!-- Polished outer rail, antenna breaks and separately fitted controls. -->
+<rect x="6" y="3" width="395" height="817" rx="66" fill="url(#metal)" stroke="#27292d" stroke-width="2"/>
+<path d="M391 99h10M391 723h10M5 99h6M5 723h6" stroke="#272a30" stroke-width="5"/>
+<g fill="url(#metal)" stroke="#363a40"><rect x="1" y="152" width="9" height="37" rx="4"/><rect x="1" y="220" width="9" height="66" rx="4"/><rect x="1" y="303" width="9" height="66" rx="4"/><rect x="397" y="247" width="6" height="102" rx="3"/></g>
+<rect x="5" y="2" width="390" height="816" rx="64" fill="#090a0c" stroke="url(#bevel)" stroke-width="4"/>
+<rect x="9" y="6" width="382" height="808" rx="60" fill="none" stroke="#31343a"/>
+<rect x="166" y="5" width="68" height="3" rx="1.5" fill="#35383b"/>
+<g clip-path="url(#panel)">
+ <rect x="19" y="15" width="362" height="790" fill="#f7f8fb"/>
+ <path d="M19 15H381V384Q381 405 360 405H40Q19 405 19 384Z" fill="url(#cover)"/>
+ <g fill="#fff">
+  <text x="63" y="48" font-size="15" font-weight="700">9:41</text>
+  <path d="M291 46v-3h3v3zm5 0v-6h3v6zm5 0v-9h3v9zm5 0V34h3v12z"/>
+  <path d="M313 37q8-7 16 0m-13 3q5-4 10 0m-8 3q3-2 6 0" fill="none" stroke="white" stroke-width="2.1"/><circle cx="321" cy="45" r="1.3"/>
+  <rect x="334" y="35" width="21" height="10" rx="3" stroke="#ccc" fill="none"/><rect x="336" y="37" width="17" height="6" rx="1"/><path d="M357 38v4" stroke="white"/>
+  <text x="42" y="101" font-size="23" font-weight="700">Overview</text>
+  <g stroke="white" fill="none" stroke-width="1.7" stroke-linejoin="round"><path d="M338 99h18l-2-4v-5a7 7 0 0 0-14 0v5zm7 3q2 4 4 0"/></g><circle cx="354" cy="84" r="4" fill="#ff802b" stroke="#1d314b" stroke-width="1.5"/>
+  <text x="42" y="153" font-size="14" fill="#c9d5e5">Total revenue</text>
+  <text x="42" y="198" font-size="37" font-weight="700" letter-spacing="-1">₹8,42,600</text>
+  <text x="275" y="193" font-size="15" fill="#ff9a56" font-weight="700">↗ 18.4%</text>
+  <path d="M38 245h324M38 285h324M38 325h324M38 365h324" fill="none" stroke="#ffffff" opacity=".14" stroke-dasharray="4 6"/>
+  <path d="M38 358 C56 356 58 326 80 330 S101 351 122 329 S147 284 166 302 S193 330 211 300 S236 263 256 275 S277 297 298 269 L328 235 Q342 217 362 226V367H38Z" fill="url(#area)"/>
+  <use href="#curve" stroke="#ff802b" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="328" cy="235" r="6" stroke="#ff802b" stroke-width="3"/>
+  <g font-size="12" fill="#cad4e2"><text x="40" y="387">Mon</text><text x="136" y="387">Wed</text><text x="242" y="387">Fri</text><text x="332" y="387">Sun</text></g>
+ </g>
+ <g fill="#101f35">
+  <text x="41" y="449" font-size="18" font-weight="700">Sales channels</text>
+  <text x="281" y="448" font-size="12" fill="#58687d">This week ⌄</text>
+  <g font-size="14" font-weight="600">
+   <text x="42" y="492">Online store</text><text x="357" y="492" text-anchor="end">₹4,63,430</text>
+   <text x="42" y="563">Mobile app</text><text x="357" y="563" text-anchor="end">₹2,69,632</text>
+   <text x="42" y="634">Retail</text><text x="357" y="634" text-anchor="end">₹1,09,538</text>
+  </g>
+  <g stroke-width="9" stroke-linecap="round" stroke="#e2e7ed"><path d="M46 515h307M46 586h307M46 657h307"/><path d="M46 515h169" stroke="#ff6b00"/><path d="M46 586h98" stroke="#233f65"/><path d="M46 657h40" stroke="#7092ba"/></g>
+  <rect x="19" y="695" width="362" height="110" fill="#fff"/><path d="M20 695H380" stroke="#e1e5ea"/>
+  <g fill="none" stroke="#667085" stroke-linejoin="round" stroke-width="2" stroke-linecap="round">
+  <path d="M58 728l11-10 11 10v11h-8v-7h-6v7h-8Z" stroke="#ed6400"/>
+  <path d="M147 738v-9m7 9v-20m7 20v-14M232 722h20l1 17h-22zm6 3v-5a4 4 0 0 1 8 0v5"/>
+  <circle cx="329" cy="723" r="5"/><path d="M319 739c0-12 20-12 20 0"/>
+  </g>
+  <g font-size="11" text-anchor="middle" fill="#536176"><text x="69" y="760" fill="#b64b00">Home</text><text x="154" y="760">Reports</text><text x="242" y="760">Orders</text><text x="329" y="760">Profile</text></g>
+  <rect x="139" y="791" width="122" height="5" rx="2.5" fill="#111"/>
+ </g>
+ <rect x="19" y="15" width="362" height="790" fill="url(#glass)"/>
+ <rect x="144" y="25" width="112" height="32" rx="16" fill="#050608"/>
+ <circle cx="239" cy="41" r="8" fill="url(#lens)"/><circle cx="237" cy="39" r="1.4" fill="#424d74"/>
+</g>
+</svg>

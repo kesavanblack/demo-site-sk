@@ -1,0 +1,137 @@
+/* Content remains visible if scripting or viewport observation is unavailable. */
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    --settle: cubic-bezier(0.2, 0.75, 0.24, 1);
+    --rise: 16px;
+  }
+  [data-arrival='copy'].entered {
+    animation: text-arrival 0.52s var(--settle) backwards;
+  }
+  [data-arrival='group'].entered,
+  [data-arrival='panel'].entered {
+    animation: surface-arrival 0.64s var(--settle) var(--wait, 0ms) backwards;
+  }
+  .tech .entered button,
+  .timeline.entered button {
+    animation: text-arrival 0.46s var(--settle) calc(min(var(--index, 0), 5) * 32ms) backwards;
+  }
+  .architecture.entered .architecture-slab,
+  .storyboard.entered .story-card {
+    animation: surface-arrival 0.66s var(--settle) calc(var(--index) * 75ms) backwards;
+  }
+  .timeline.entered::before {
+    animation: trace-process 0.85s var(--settle) backwards;
+    transform-origin: left;
+  }
+  /* Keep the keyboard focus ring immediately visible even during a stagger. */
+  main [data-arrival]:focus-within,
+  main [data-arrival] button:focus-visible {
+    animation: none;
+  }
+  @keyframes text-arrival {
+    from {
+      opacity: 0.18;
+      translate: 0 9px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes surface-arrival {
+    from {
+      opacity: 0.16;
+      translate: 0 var(--rise);
+      scale: 0.986;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+  @keyframes trace-process {
+    from {
+      scale: 0 1;
+    }
+  }
+  @media (max-width: 900px) {
+    main {
+      --rise: 10px;
+    }
+    .timeline.entered::before {
+      animation-name: trace-vertical;
+      transform-origin: top;
+    }
+    @keyframes trace-vertical {
+      from {
+        scale: 1 0;
+      }
+    }
+  }
+
+  /* Use the native scroll clock, without intercepting wheel or touch gestures. */
+  @supports (animation-timeline: view()) and (animation-range: entry 0% exit 100%) {
+    .architecture > svg,
+    .stagePanel .layerStack,
+    .device-spread {
+      animation: scene-depth linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    .device-spread {
+      --depth: 6px;
+    }
+    .architecture > svg {
+      --depth: 10px;
+    }
+    .stagePanel .layerStack {
+      --depth: 5px;
+    }
+    @keyframes scene-depth {
+      from {
+        translate: 0 var(--depth);
+      }
+      to {
+        translate: 0 calc(-1 * var(--depth));
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Only primary actions and service link arrows have animated pointer feedback. */
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(.outline):not(:disabled):hover {
+    background-color: #ff8129;
+    box-shadow:
+      inset 0 1px 0 #ffffff54,
+      0 5px 14px -6px #c4591640;
+  }
+  .bento a:hover > svg:last-child {
+    color: #ac4700;
+    background-color: #fff5eb;
+    box-shadow: 0 0 0 6px #fff5eb;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:not(.outline) {
+      transition:
+        background-color 0.28s ease,
+        box-shadow 0.4s ease;
+    }
+    .bento a > svg:last-child {
+      border-radius: 50%;
+      transition:
+        color 0.24s ease,
+        background-color 0.32s ease,
+        box-shadow 0.36s ease;
+    }
+  }
+}
