@@ -1,8 +1,7 @@
 node_modules/
 dist/
-.env
-.venv/
-__pycache__/
+.env*
+private/
 *.sqlite*
 *.zip
 *.log

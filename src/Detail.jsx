@@ -62,15 +62,13 @@ export default function Detail({ path }) {
       ) : path === '/privacy-policy' ? (
         <>
           <p>
-            SkyVaults IT Solutions stores the contact and project details you submit to assess your
-            requirements and respond. Please keep passwords and sensitive personal records out of your
-            enquiry.
+            This website prepares drafts on your device. It does not store submissions or upload resumes.
+            The WhatsApp link includes your entered details, which WhatsApp receives when the link opens.
+            Email drafts open in your configured email app.
           </p>
           <p>
-            Our pages load fonts from Google, photographs from Unsplash and technology icons from
-            jsDelivr. These providers receive network request information. Career applications and PDF
-            résumés are stored for recruitment and future project enquiries with your consent. Choosing
-            WhatsApp opens your entered details in a WhatsApp draft, subject to its privacy practices.
+            Send the draft to share it with SkyVaults. Share your resume link only with the intended
+            recipient or attach a PDF in your mail app. Avoid including sensitive records.
           </p>
           <p>
             To ask about retention, access, corrections or deletion, contact{' '}

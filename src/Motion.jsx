@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+
 import { Compass, Route, PanelsTopLeft, CodeXml, ListChecks, Rocket } from 'lucide-react'
+import { Atom, Server, Terminal, Coffee, Smartphone, Cloud, Database, Table2, Leaf } from 'lucide-react'
 import { stages } from './data'
 
 // Animate one level of each composition. Do not fade a parent and its children together.
@@ -13,7 +14,8 @@ const entrances = {
 }
 
 export function PageMotion() {
-  const reduce = useReducedMotion()
+  const reduce =
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   useEffect(() => {
     if (reduce || !window.IntersectionObserver) return
     const main = document.getElementById('main')
@@ -117,17 +119,12 @@ export function Process() {
             </div>
           ))}
         </div>
-        <motion.div
-          aria-live="polite"
-          key={i}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
+        <div aria-live="polite" key={i}>
           <small>Stage 0{i + 1} / 06</small>
           <h3>{stages[i][0]}</h3>
           <p>{stages[i][1]}</p>
           <b>Deliverable · {outputs[i]}</b>
-        </motion.div>
+        </div>
         <button className="next" onClick={() => set((i + 1) % 6)}>
           {i === 5 ? 'Start over' : 'Next stage'} →
         </button>
@@ -138,38 +135,29 @@ export function Process() {
 export function Technology() {
   const [active, set] = useState(null)
   const items = [
-    ['React', 'react/react-original', 'Interactive web interfaces'],
-    ['Node.js', 'nodejs/nodejs-original', 'APIs and event-driven services'],
-    ['Python', 'python/python-original', 'Automation, analytics and machine learning'],
-    ['Java', 'java/java-original', 'Enterprise applications'],
-    ['Flutter', 'flutter/flutter-original', 'Android and iOS apps'],
-    ['AWS', 'amazonwebservices/amazonwebservices-original-wordmark', 'Hosting and cloud infrastructure'],
-    ['MySQL', 'mysql/mysql-original', 'Transactional data'],
-    ['PostgreSQL', 'postgresql/postgresql-original', 'Complex queries and reporting'],
-    ['MongoDB', 'mongodb/mongodb-original', 'Document-based applications'],
+    ['React', Atom, 'Interactive web interfaces'],
+    ['Node.js', Server, 'APIs and event-driven services'],
+    ['Python', Terminal, 'Automation, analytics and machine learning'],
+    ['Java', Coffee, 'Enterprise applications'],
+    ['Flutter', Smartphone, 'Android and iOS apps'],
+    ['AWS', Cloud, 'Hosting and cloud infrastructure'],
+    ['MySQL', Database, 'Transactional data'],
+    ['PostgreSQL', Table2, 'Complex queries and reporting'],
+    ['MongoDB', Leaf, 'Document-based applications'],
     ['Power BI', null, 'Reporting and dashboards'],
   ]
   return (
     <div className="tech wrap">
       <h2>Powered by Modern Technologies</h2>
       <div>
-        {items.map(([name, asset], i) => (
+        {items.map(([name, Icon], i) => (
           <button
             key={name}
             style={{ '--index': i }}
             aria-pressed={active === i}
             onClick={() => set(i === active ? null : i)}
           >
-            {asset ? (
-              <img
-                loading="lazy"
-                alt=""
-                onError={(e) => (e.target.hidden = true)}
-                src={'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/' + asset + '.svg'}
-              />
-            ) : (
-              <i className="power" />
-            )}
+            {Icon ? <Icon aria-hidden="true" size={25} /> : <i className="power" />}
             {name}
           </button>
         ))}

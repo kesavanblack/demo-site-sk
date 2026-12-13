@@ -1,9 +1,9 @@
 import { Storyboard } from './Showcase'
 import React, { useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDown, ChevronDown, Paperclip, ArrowRight } from 'lucide-react'
+import { ArrowDown, ChevronDown, Link2, ArrowRight } from 'lucide-react'
+import { email } from './data'
 import { Checks } from './shared'
-
 
 const tracks = [
   {
@@ -28,44 +28,40 @@ const tracks = [
   },
 ]
 function Application({ track }) {
-  const [busy, setBusy] = useState(false),
-    [message, notify] = useState(''),
-    [file, setFile] = useState('')
-  async function submit(e) {
+  const [message, notify] = useState('')
+  function submit(e) {
     e.preventDefault()
-    if (busy) return
-    const form = e.currentTarget,
-      body = new FormData(form),
-      pdf = body.get('resume')
-    if (!pdf.size || pdf.size > 5 * 1024 * 1024 || !pdf.name.toLowerCase().endsWith('.pdf'))
-      return notify('Choose a PDF résumé up to 5 MB.')
-    setBusy(true)
-    notify('')
-    try {
-      const res = await fetch('/api/applications', {
-        method: 'POST',
-        body,
-        signal: AbortSignal.timeout(45000),
-      })
-      const result = await res.json()
-      if (res.status === 201 && result.id) {
-        form.reset()
-        setFile('')
-        notify('Interest registered. Your reference is ' + result.id + '.')
-      } else
-        notify(
-          res.status === 422 || res.status === 413
-            ? 'Check your contact details and attach a valid PDF up to 5 MB.'
-            : 'Unable to confirm your application. Please try again.',
-        )
-    } catch {
-      notify('We could not confirm receipt. Check your connection and try again.')
-    } finally {
-      setBusy(false)
-    }
+    const values = Object.fromEntries([...new FormData(e.currentTarget)].map(([k, v]) => [k, v.trim()]))
+    if (
+      !values.name ||
+      !/^\+?[0-9 ()-]+$/.test(values.phone) ||
+      !/^\d{7,15}$/.test(values.phone.replace(/\D/g, '')) ||
+      values.note.length < 10
+    )
+      return notify('Check your name, phone number and skills before continuing.')
+    if (values.resume && !/^https:\/\//i.test(values.resume))
+      return notify('Use an HTTPS link for your resume.')
+    const lines = [
+      'Hello SkyVaults,',
+      'I am interested in future ' + values.track.toLowerCase() + ' opportunities.',
+      'Name: ' + values.name,
+      'Email: ' + values.email,
+      'Phone: ' + values.phone,
+      'Skills and availability: ' + values.note,
+      values.resume ? 'Resume: ' + values.resume : 'Please see my attached resume.',
+    ]
+    notify('Review the email draft, attach your PDF if needed and send it to ' + email + '.')
+    window.location.assign(
+      'mailto:' +
+        email +
+        '?subject=' +
+        encodeURIComponent(values.track + ' interest - ' + values.name) +
+        '&body=' +
+        encodeURIComponent(lines.join('\n')),
+    )
   }
   return (
-    <form onSubmit={submit}>
+    <form method="post" onSubmit={submit}>
       <label>
         Full name
         <input name="name" required maxLength={120} autoComplete="name" />
@@ -97,26 +93,23 @@ function Application({ track }) {
           placeholder="Tell us what you build, when you’re available and where we can see your work."
         />
       </label>
-      <label className="wide upload">
-        <Paperclip size={17} /> Résumé · PDF up to 5 MB
-        <input
-          type="file"
-          name="resume"
-          accept=".pdf,application/pdf"
-          required
-          onChange={(e) => setFile(e.target.files[0]?.name || '')}
-        />
-        {file && <span>{file}</span>}
+      <label className="wide">
+        <Link2 size={16} /> Resume link (optional)
+        <input name="resume" type="url" placeholder="https://" maxLength={450} />
+        <p className="hint">
+          Share a link accessible to {email}, or attach your PDF in your email app. This site does not
+          upload files.
+        </p>
       </label>
       <label className="agree">
         <input type="checkbox" required name="consent" value="yes" />{' '}
         <span>
-          I agree to SkyVaults storing my details and résumé to contact me about relevant opportunities.{' '}
+          I agree to SkyVaults contacting me about relevant opportunities.{' '}
           <Link to="/privacy-policy">Privacy policy</Link>
         </span>
       </label>
-      <button className="btn" disabled={busy}>
-        {busy ? 'Uploading…' : 'Submit interest'} <ArrowRight size={18} />
+      <button className="btn">
+        Open application email <ArrowRight size={18} />
       </button>
       <div role="status">{message}</div>
     </form>

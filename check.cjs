@@ -3,7 +3,7 @@ const fs = require('fs'),
   assert = require('assert')
 const { window: w } = new JSDOM('<div id="root"></div>', {
   pretendToBeVisual: true,
-  url: 'http://localhost/',
+  url: 'http://localhost/demo-site-sk/',
 })
 for (let k of [
   'MutationObserver',
@@ -128,7 +128,10 @@ const tick = () => new Promise((r) => setTimeout(r, 350))
   const message = link.searchParams.get('text')
   for (const [k, v] of new w.FormData(form)) assert(message.includes(v), k)
   assert.equal(message.split('\n').length, 9)
-  console.log('WhatsApp draft passed')
+  form.querySelector('button[value=email]').click()
+  assert(draft.startsWith('mailto:skyvaultsdevelopments@gmail.com?'))
+  assert(decodeURIComponent(draft).includes('A+B'))
+  console.log('WhatsApp and callback drafts passed')
   document.querySelector('.tech button').click()
   await tick()
   assert(document.querySelector('.tech p').textContent.includes('React'))
@@ -154,10 +157,10 @@ const tick = () => new Promise((r) => setTimeout(r, 350))
   document.querySelector('button[aria-label="Mobile preview"]').click()
   await tick()
   assert(document.querySelector('.narrow'))
-  for (const path of Object.keys(JSON.parse(fs.readFileSync('dist/routes.json')).pages).filter((x) =>
+  for (const path of Object.keys((await import('./src/data.js')).pages).filter((x) =>
     x.startsWith('/services/'),
   )) {
-    w.history.pushState({}, '', path)
+    w.history.pushState({}, '', '/demo-site-sk' + path + '/')
     w.dispatchEvent(new w.PopStateEvent('popstate'))
     await tick()
     assert(document.querySelector('.studio h1'), path)
@@ -166,7 +169,7 @@ const tick = () => new Promise((r) => setTimeout(r, 350))
     await tick()
     assert(document.querySelector('.stepper button:last-child[aria-pressed=true]'), path)
   }
-  document.querySelector('footer a[href="/careers"]').click()
+  document.querySelector('footer a[href="/demo-site-sk/careers"]').click()
   await tick()
   await tick()
   assert(document.querySelector('.jobsHero'))
@@ -175,7 +178,19 @@ const tick = () => new Promise((r) => setTimeout(r, 350))
   document.querySelector('.roleInfo button').click()
   await tick()
   assert.equal(document.querySelector('[name=track]').value, 'Freelance')
-  assert(document.querySelector('input[type=file]').required)
+  const application = document.querySelector('#apply form')
+  for (const [name, value] of Object.entries({
+    name: 'Test',
+    phone: '1234567890',
+    email: 'test@example.org',
+    note: 'Test availability',
+    resume: 'https://example.org/test.pdf',
+  }))
+    application.elements[name].value = value
+  application.elements.consent.checked = true
+  application.querySelector('button').click()
+  assert(draft.startsWith('mailto:skyvaultsdevelopments@gmail.com?'))
+  assert(decodeURIComponent(draft).includes('https://example.org/test.pdf'))
   console.log('UI passed')
   process.exit(0)
 })().catch((e) => {

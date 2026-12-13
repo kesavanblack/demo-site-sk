@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+
 import { Monitor, Smartphone, ArrowUpRight, CheckCircle2 } from 'lucide-react'
 import { services, projects } from './data'
 import { CTA, ServiceLink, Screen } from './shared'
@@ -57,10 +57,8 @@ function Example({ s }) {
                 <span>{['Browse seating', 'Compare finishes', 'Get a quote'][step]} →</span>
               </div>
               <img
-                loading="lazy"
-                src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=500&fm=webp&q=82"
+                src={import.meta.env.BASE_URL + 'chair.svg'}
                 alt="Chair in a sample furniture catalogue"
-                onError={(e) => (e.target.hidden = true)}
               />
             </div>
           </div>
@@ -156,15 +154,10 @@ export default function Service({ s }) {
               </button>
             ))}
           </div>
-          <motion.article
-            key={selected}
-            initial={{ opacity: 0.3 }}
-            animate={{ opacity: 1 }}
-            aria-live="polite"
-          >
+          <article key={selected} aria-live="polite">
             <h3>{s.features[selected]}</h3>
             <p>{descriptions[s.id][selected]}</p>
-          </motion.article>
+          </article>
         </div>
       </section>
       <section className="caseFaq">

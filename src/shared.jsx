@@ -26,7 +26,7 @@ export const Checks = ({ items }) => (
 )
 const logo = (
   <Link to="/" className="logo">
-    <img src="/logo.svg" alt={company} />
+    <img src={import.meta.env.BASE_URL + 'logo.svg'} alt={company} />
   </Link>
 )
 export function Header() {

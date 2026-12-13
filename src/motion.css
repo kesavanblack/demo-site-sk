@@ -135,3 +135,10 @@
     }
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .stagePanel [aria-live],
+  .offerGrid article {
+    animation: appear 0.3s ease;
+  }
+}

@@ -21,7 +21,6 @@ export default function Contact() {
   function submit(e) {
     e.preventDefault()
     const values = data()
-    if (status.startsWith('Sending')) return
     if (
       !Object.values(values).every(Boolean) ||
       values.requirements.length < 10 ||
@@ -33,31 +32,23 @@ export default function Contact() {
       )
       return
     }
-    if (e.nativeEvent.submitter?.value === 'save') return save(values)
     const message = [
       'Hello SkyVaults IT Solutions, I would like to discuss a project.',
       ...fields.map(([key, label]) => label + ': ' + values[key]),
     ].join('\n')
-    const url = wa + encodeURIComponent(message)
-    set('Review the draft in WhatsApp and tap Send to complete your enquiry.')
+    const callback = e.nativeEvent.submitter?.value === 'email'
+    const url = callback
+      ? 'mailto:' +
+        email +
+        '?subject=Project%20callback%20request&body=' +
+        encodeURIComponent('Please call me about this project.\n' + message)
+      : wa + encodeURIComponent(message)
+    set(
+      callback
+        ? 'Review and send your callback request in your email app.'
+        : 'Review the draft in WhatsApp and tap Send to complete your enquiry.',
+    )
     window.location.assign(url)
-  }
-  async function save(values) {
-    set('Sending…')
-    try {
-      const res = await fetch('/api/enquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
-        signal: AbortSignal.timeout(15000),
-      })
-      const result = await res.json()
-      if (res.status !== 201 || !result.id) throw Error()
-      ref.current.reset()
-      set('Enquiry saved. Your reference is ' + result.id + '.')
-    } catch {
-      set('We could not confirm receipt. Check your details and try again or use WhatsApp.')
-    }
   }
   return (
     <section className="soft" id="contact">
@@ -78,11 +69,11 @@ export default function Contact() {
             {email}
           </a>
           <p className="hint">
-            Send Enquiry opens WhatsApp with your details. Prefer a callback? Save the enquiry here
-            instead.
+            Send Enquiry opens WhatsApp. For a callback, choose email. Review and send the draft in your
+            app.
           </p>
         </div>
-        <form ref={ref} onSubmit={submit} onChange={() => status !== 'Sending…' && set('')}>
+        <form method="post" ref={ref} onSubmit={submit} onChange={() => set('')}>
           {fields.map(([name, label, type]) => (
             <label key={name + (name === 'service' ? search : '')}>
               {label}
@@ -119,12 +110,12 @@ export default function Contact() {
               )}
             </label>
           ))}
-          <button className="btn" type="submit" value="whatsapp" disabled={status.startsWith('Sending')}>
+          <button className="btn" type="submit" value="whatsapp">
             <MessageCircle size={20} />
             Send Enquiry
           </button>
-          <button className="save" type="submit" value="save" disabled={status.startsWith('Sending')}>
-            {status.startsWith('Sending') ? status : 'Request a callback instead'}
+          <button className="save" type="submit" value="email">
+            Request a callback by email
           </button>
           <div role="status">{status}</div>
         </form>
