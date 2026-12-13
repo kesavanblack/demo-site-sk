@@ -1,10 +1,8 @@
 import React from 'react'
 import {
   Activity,
-  ArrowUpRight,
   Box,
   Check,
-  CircleDot,
   CodeXml,
   GitBranch,
   Layers,
@@ -15,104 +13,6 @@ import {
 
 import Architecture from './Architecture'
 export { Architecture }
-
-function Phone({ kind, label, children }) {
-  return (
-    <div className={'device device-' + kind}>
-      <div className="device-back" />
-      <div className="device-rail" />
-      <div className="device-button" />
-      <div className="device-face">
-        <div className="device-camera" />
-        <div className="device-interface">
-          <div className="device-status">
-            <b>9:41</b>
-            <i />
-          </div>
-          <div className="device-label">
-            <CircleDot /> {label}
-          </div>
-          {children}
-        </div>
-        <div className="device-home" />
-      </div>
-    </div>
-  )
-}
-
-export function HeroPhones() {
-  return (
-    <div
-      className="handsetStage"
-      role="img"
-      aria-label="Three software concepts: revenue analytics, live dispatch and order fulfilment"
-    >
-      <div className="device-spread">
-        <Phone kind="dispatch" label="Dispatch">
-          <strong>Live route</strong>
-          <div className="device-map">
-            <MapPin />
-          </div>
-          <div className="device-row">
-            <Check /> Driver assigned
-          </div>
-          <div className="device-foot">
-            <span>Next stop</span>
-            <b>Coimbatore</b>
-            <progress value="3" max="5" />
-          </div>
-        </Phone>
-        <Phone kind="orders" label="Orders">
-          <strong>Fulfilment</strong>
-          {['Packed', 'Ready to ship', 'Delivered'].map((status) => (
-            <div className="device-row" key={status}>
-              <Package />
-              {status}
-            </div>
-          ))}
-          <div className="device-foot">
-            <span>Order progress</span>
-            <b>3 of 3 steps</b>
-            <progress value="3" max="3" />
-          </div>
-        </Phone>
-        <Phone kind="primary" label="Revenue overview">
-          <div className="device-summary">
-            <span>Weekly revenue</span>
-            <strong>₹8,42,600</strong>
-            <small>
-              <ArrowUpRight /> 12.8% this week
-            </small>
-          </div>
-          <div className="device-chart">
-            <span>Revenue trend</span>
-            <div className="device-bars">
-              {[32, 48, 41, 64, 54, 80, 96].map((height) => (
-                <i key={height} style={{ height: height + '%' }} />
-              ))}
-            </div>
-            <div className="device-days">
-              <span>Mon</span>
-              <span>Sun</span>
-            </div>
-          </div>
-          <div className="device-foot">
-            <b>
-              <Activity /> Sales by channel
-            </b>
-            {['Online', 'Mobile', 'Retail'].map((name, i) => (
-              <div key={name}>
-                <span>{name}</span>
-                <progress max="100" value={[55, 32, 13][i]} />
-                {[55, 32, 13][i]}%
-              </div>
-            ))}
-          </div>
-        </Phone>
-      </div>
-    </div>
-  )
-}
 
 const storyboards = {
   2: ['insight', 'Operations overview', ['Sales', 'Inventory', 'Invoicing'], Activity],
@@ -133,9 +33,8 @@ const storyboards = {
   12: ['insight', 'Business reporting', ['Activity', 'Performance', 'Exceptions'], Activity],
 }
 
-export function Storyboard({ id, title, steps, decorative = false }) {
+export function Storyboard({ id, title, steps }) {
   const [layout, defaultTitle, defaultSteps, Icon] = storyboards[id] || storyboards[6]
-  if (decorative) return <Architecture compact />
   const heading = title ?? defaultTitle
   const cards = steps ?? defaultSteps
   return (

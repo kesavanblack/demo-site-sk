@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Architecture, HeroPhones, Storyboard } from './Showcase'
+import ServiceArt from './ServiceArt'
+import HeroPhones from './HeroPhones'
+import { Architecture, Storyboard } from './Showcase'
 import {
   ArrowUpRight,
   Boxes,
@@ -140,7 +142,7 @@ export default function Home() {
               const Icon = [Boxes, Globe, Smartphone, BrainCircuit, Cloud, ChartColumn][i]
               return (
                 <Link key={id} to={services[id].path}>
-                  {!i && <Storyboard id={6} decorative />}
+                  <ServiceArt id={id} />
                   <Icon />
                   <h3>
                     {

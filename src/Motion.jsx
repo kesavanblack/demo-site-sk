@@ -5,11 +5,11 @@ import { stages } from './data'
 
 // Animate one level of each composition. Do not fade a parent and its children together.
 const entrances = {
-  copy: 'h2, .split > div:not(.visual) > p:first-of-type, .detail > p, .servicePage .workbench > div:first-child > p:first-of-type',
+  copy: '.hero h1, .hero p, h2, .split > div:not(.visual) > p:first-of-type, .detail > p, .servicePage .workbench > div:first-child > p:first-of-type',
   group: '.bento > a, .projects > a, .directory > a, .roleList > article, .detail .columns > div',
   panel:
-    '.industry > article, .contact form, .caseFaq > a, .offerGrid > article, .workbench .example, .stagePanel',
-  sequence: '.tech > div:first-of-type, .timeline, .architecture, .storyboard',
+    '.filters, .industry > article, .contact form, .caseFaq > a, .offerGrid > article, .workbench .example, .stagePanel',
+  sequence: '.handsetStage, .tech > div:first-of-type, .timeline, .architecture, .storyboard',
 }
 
 export function PageMotion() {
@@ -39,7 +39,7 @@ export function PageMotion() {
           node.classList.add('entered')
         }
       },
-      { rootMargin: '0px 0px 12px 0px' },
+      { rootMargin: '0px 0px -24px 0px' },
     )
     for (const [kind, selector] of Object.entries(entrances)) {
       main.querySelectorAll(selector).forEach((node) => {
